@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта сайту — ЗубRoom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      padding: 40px;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #0f2540 100%);
+      border-radius: 16px;
+      padding: 36px 48px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 32px rgba(26,58,92,0.18);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      background: #e8910a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .header-title p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-meta .domain {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e8910a;
+    }
+
+    .header-meta .date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* LEGEND */
+    .legend {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* SITEMAP TREE */
+    .tree-wrapper {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* ROOT */
+    .root-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .node-root {
+      background: linear-gradient(135deg, #e8910a, #d4820a);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 36px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(232,145,10,0.35);
+      position: relative;
+      min-width: 280px;
+    }
+
+    .node-root .node-url {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .node-root .node-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #1a3a5c;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* VERTICAL LINE FROM ROOT */
+    .vline-down {
+      width: 2px;
+      height: 40px;
+      background: #ddd;
+      margin: 0 auto;
+    }
+
+    /* CHILDREN ROW */
+    .children-row {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    /* HORIZONTAL LINE ACROSS CHILDREN */
+    .hline {
+      position: absolute;
+      top: 0;
+      height: 2px;
+      background: #ddd;
+    }
+
+    .child-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      padding: 0 16px;
+    }
+
+    .child-vline {
+      width: 2px;
+      height: 36px;
+      background: #ddd;
+    }
+
+    /* SECTION NODES (anchor pages) */
+    .node-section {
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 170px;
+      position: relative;
+    }
+
+    .node-section .node-url {
+      font-size: 10px;
+      font-weight: 400;
+      margin-top: 3px;
+      opacity: 0.75;
+    }
+
+    .node-section .node-icon {
+      font-size: 18px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .node--anchor {
+      background: #e8f4fd;
+      border: 2px solid #90caf9;
+      color: #1a3a5c;
+    }
+
+    .node--page {
+      background: linear-gradient(135deg, #1a3a5c, #0f2540);
+      border: 2px solid #1a3a5c;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(26,58,92,0.2);
+    }
+
+    .node--page .node-url {
+      opacity: 0.65;
+    }
+
+    /* SUBSECTIONS */
+    .subsect-vline {
+      width: 2px;
+      height: 28px;
+      background: #eee;
+    }
+
+    .subsect-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      align-items: center;
+    }
+
+    .node-service {
+      background: #fff8f0;
+      border: 1.5px solid #f5c98a;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #7a4a00;
+      text-align: center;
+      min-width: 150px;
+      margin-bottom: 8px;
+    }
+
+    .node-breketi-item {
+      background: #f0f4ff;
+      border: 1.5px solid #a0b4e0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1a3a5c;
+      text-align: center;
+      min-width: 150px;
+      margin-bottom: 8px;
+    }
+
+    /* PRIORITY BADGES */
+    .priority {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-top: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .priority--high { background: #e8910a; color: #fff; }
+    .priority--med  { background: #1a3a5c; color: #fff; }
+    .priority--low  { background: #90caf9; color: #1a3a5c; }
+
+    /* FOOTER SECTION */
+    .footer-section {
+      margin-top: 48px;
+      background: #f9fafb;
+      border: 1.5px solid #e0e4ea;
+      border-radius: 12px;
+      padding: 28px 36px;
+    }
+
+    .footer-section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a3a5c;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e4ea;
+    }
+
+    .url-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .url-table th {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .url-table td {
+      font-size: 12px;
+      color: #444;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0f1f3;
+      vertical-align: middle;
+    }
+
+    .url-table tr:last-child td { border-bottom: none; }
+
+    .url-table .url-cell {
+      font-family: 'Courier New', monospace;
+      font-size: 11.5px;
+      color: #0066cc;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .tag--page { background: #e3f2fd; color: #1565c0; }
+    .tag--anchor { background: #e8f5e9; color: #2e7d32; }
+    .tag--ext { background: #fce4ec; color: #c62828; }
+
+    .bar-wrap {
+      background: #eee;
+      border-radius: 4px;
+      height: 6px;
+      width: 80px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: #e8910a;
+    }
+
+    /* EXTERNAL LINKS */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .ext-card {
+      background: #fff;
+      border: 1.5px solid #e0e4ea;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    .ext-card .ext-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .ext-card .ext-val {
+      font-size: 12px;
+      color: #1a3a5c;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    /* DOC FOOTER */
+    .doc-footer {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #aaa;
+      padding-top: 16px;
+      border-top: 1px solid #e8eaed;
+    }
+
+    @media print {
+      body { padding: 20px; background: #fff; }
+      .tree-wrapper { box-shadow: none; }
+      .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-circle">🦷</div>
+      <div class="header-title">
+        <h1>Карта сайту — ЗубRoom</h1>
+        <p>Повна структура всіх сторінок та секцій сайту</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="domain">zubroom.com.ua</div>
+      <div class="date">Дата: 17.06.2026</div>
+      <div class="date">Версія: 1.1</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#e8910a;"></div>
+      Головна сторінка (пріоритет 1.0)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#1a3a5c;"></div>
+      Окрема сторінка (пріоритет 0.8)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#90caf9;"></div>
+      Анкорна секція (#anchor)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#f5c98a;"></div>
+      Підрозділ / послуга
+    </div>
+  </div>
+
+  <!-- MAIN TREE -->
+  <div class="tree-wrapper">
+
+    <!-- ROOT -->
+    <div class="root-node">
+      <div class="node-root">
+        <span class="node-badge">ROOT</span>
+        🏠 Головна сторінка
+        <div class="node-url">https://zubroom.com.ua/</div>
+        <span class="priority priority--high">Пріоритет: 1.0</span>
+      </div>
+      <div class="vline-down"></div>
+    </div>
+
+    <!-- CHILDREN ROW -->
+    <div style="position:relative;">
+      <!-- horizontal connector line -->
+      <div style="position:absolute; top:0; left:calc(10% + 30px); right:calc(10% + 30px); height:2px; background:#ddd;"></div>
+
+      <div style="display:flex; gap:0; justify-content:space-between; align-items:flex-start;">
+
+        <!-- COL 1: Про нас -->
+        <div class="child-col" style="flex:1;">
+          <div class="child-vline"></div>
+          <div class="node-section node--anchor">
+            <span class="node-icon">👤</span>
+            Про нас
+            <div class="node-url">#about</div>
+            <span class="priority priority--low">0.6</span>
+          </div>
+          <div class="subsect-vline"></div>
+          <div class="node-service">Індивідуальний підхід</div>
+          <div class="node-service">Комфорт та турбота</div>
+        </div>
+
+        <!-- COL 2: Послуги -->
+        <div class="child-col" style="flex:1.2;">
+          <div class="child-vline"></div>
+          <div class="node-section node--anchor">
+            <span class="node-icon">🦷</span>
+            Стоматологічні послуги
+            <div class="node-url">#services1</div>
+            <span class="priority priority--med">0.8</span>
+          </div>
+          <div class="subsect-vline"></div>
+          <div class="node-service">Ортодонтія</div>
+          <div class="node-service">Терапевтична стоматологія</div>
+          <div class="node-service">Ортопедична стоматологія</div>
+          <div class="node-service">Хірургічна стоматологія</div>
+          <div class="node-service">Дитяча стоматологія</div>
+        </div>
+
+        <!-- COL 3: Брекет-система -->
+        <div class="child-col" style="flex:1;">
+          <div class="child-vline"></div>
+          <div class="node-section node--page">
+            <span class="node-icon">😁</span>
+            Брекет-система
+            <div class="node-url">/breketi</div>
+            <span class="priority priority--med">0.8</span>
+          </div>
+          <div class="subsect-vline"></div>
+          <div style="font-size:10px; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">За матеріалом</div>
+          <div class="node-breketi-item">Металеві брекети</div>
+          <div class="node-breketi-item">Керамічні брекети</div>
+          <div class="node-breketi-item">Сапфірові брекети</div>
+          <div style="font-size:10px; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; margin-top:4px;">За кріпленням</div>
+          <div class="node-breketi-item">Лігуючі системи</div>
+          <div class="node-breketi-item">Самолігуючі системи</div>
+        </div>
+
+        <!-- COL 4: Контакти -->
+        <div class="child-col" style="flex:1;">
+          <div class="child-vline"></div>
+          <div class="node-section node--anchor">
+            <span class="node-icon">📍</span>
+            Контакти
+            <div class="node-url">#contacts1</div>
+            <span class="priority priority--low">0.7</span>
+          </div>
+          <div class="subsect-vline"></div>
+          <div class="node-service">📞 +38 (095) 529 7255</div>
+          <div class="node-service">🗺 вул. Кравчука, 17, Луцьк</div>
+          <div class="node-service">📅 Пн–Пт: 08:00–22:00</div>
+          <div class="node-service">📞 Кнопка «Подзвонити»</div>
+          <div class="node-service">🗺 Google Maps</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- URL TABLE -->
+    <div class="footer-section">
+      <h3>Повний перелік URL-адрес</h3>
+      <table class="url-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Назва сторінки</th>
+            <th>URL</th>
+            <th>Тип</th>
+            <th>Пріоритет</th>
+            <th>Оновлення</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Головна сторінка</strong></td>
+            <td class="url-cell">https://zubroom.com.ua/</td>
+            <td><span class="tag tag--page">Сторінка</span></td>
+            <td>
+              <div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div>
+              <strong> 1.0</strong>
+            </td>
+            <td>weekly</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Про нас</td>
+            <td class="url-cell">/#about</td>
+            <td><span class="tag tag--anchor">Анкор</span></td>
+            <td>
+              <div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div>
+              0.6
+            </td>
+            <td>monthly</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Стоматологічні послуги</td>
+            <td class="url-cell">/#services1</td>
+            <td><span class="tag tag--anchor">Анкор</span></td>
+            <td>
+              <div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div>
+              0.8
+            </td>
+            <td>monthly</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Контакти</td>
+            <td class="url-cell">/#contacts1</td>
+            <td><span class="tag tag--anchor">Анкор</span></td>
+            <td>
+              <div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div>
+              0.7
+            </td>
+            <td>monthly</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Брекет-система</strong></td>
+            <td class="url-cell">https://zubroom.com.ua/breketi</td>
+            <td><span class="tag tag--page">Сторінка</span></td>
+            <td>
+              <div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div>
+              0.8
+            </td>
+            <td>monthly</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EXTERNAL LINKS -->
+    <div class="footer-section" style="margin-top:20px;">
+      <h3>Зовнішні посилання та контакти</h3>
+      <div class="ext-grid">
+        <div class="ext-card">
+          <div class="ext-label">📱 Instagram</div>
+          <div class="ext-val">instagram.com/stomatologiya_onishchuka</div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-label">✈️ Telegram</div>
+          <div class="ext-val">t.me/+380955297255</div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-label">☎️ Телефон</div>
+          <div class="ext-val">+38 (095) 529 7255</div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-label">📧 Email</div>
+          <div class="ext-val">stom.onishchuk@gmail.com</div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-label">📍 Адреса</div>
+          <div class="ext-val">вул. Кравчука, 17, м. Луцьк</div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-label">🕐 Графік роботи</div>
+          <div class="ext-val">Пн–Пт: 08:00–22:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOC FOOTER -->
+    <div class="doc-footer">
+      <span>ЗубRoom · zubroom.com.ua</span>
+      <span>Карта сайту сформована: 17.06.2026</span>
+      <span>Всього URL: 5 · Сторінок: 2 · Анкорів: 3</span>
+    </div>
+
+  </div>
+
+</body>
+</html>

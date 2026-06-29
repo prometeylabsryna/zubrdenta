@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static site_media %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/hero-bg.css' %}">
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "{{ site.site_name|escapejs }}",
+  "description": "{{ site.meta_description|escapejs }}",
+  "url": "{{ site_url }}/",
+  "telephone": "{{ site.phone_raw }}",
+  "email": "{{ site.email }}",
+  "image": "{{ site_url }}{% site_image_url site_images 'og_image' %}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "вулиця Кравчука, 17",
+    "addressLocality": "Луцьк",
+    "addressRegion": "Волинська область",
+    "postalCode": "43000",
+    "addressCountry": "UA"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "08:00",
+    "closes": "22:00"
+  }],
+  "sameAs": [
+    "{{ site.instagram_url }}",
+    "{{ site.telegram_url }}"
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero is-hero-ready" aria-label="Головний банер">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__waves-wrap">
+      <svg class="hero__waves" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
+        <path class="hero__wave hero__wave--1" fill="var(--hero-wave-1)" d="M1440,0 L1440,900 L320,900 C460,760 580,620 660,480 C740,340 860,180 1040,70 C1160,10 1320,0 1440,0 Z"/>
+        <path class="hero__wave hero__wave--2" fill="var(--hero-wave-2)" d="M1440,0 L1440,900 L420,900 C540,770 660,630 740,490 C820,350 940,200 1100,85 C1200,25 1340,0 1440,0 Z"/>
+        <path class="hero__wave hero__wave--3" fill="var(--hero-wave-3)" d="M1440,0 L1440,900 L520,900 C640,780 760,640 840,500 C920,360 1040,210 1180,95 C1270,35 1380,0 1440,0 Z"/>
+        <path class="hero__wave-accent" fill="var(--hero-wave-3)" d="M0,0 C140,0 230,50 270,140 C310,230 170,200 80,150 C35,125 0,85 0,0 Z"/>
+      </svg>
+      <div class="hero__ambient">
+        <div class="hero__ambient-glow hero__ambient-glow--1"></div>
+        <div class="hero__ambient-glow hero__ambient-glow--2"></div>
+        <div class="hero__ambient-shine"></div>
+      </div>
+    </div>
+    <div class="hero__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__badge">{{ hero.badge }}</div>
+      <h1 class="hero__title">{{ hero.title_prefix }} <span>{{ hero.title_highlight }}</span> {{ hero.title_suffix }}</h1>
+      <p class="hero__text">{{ hero.text }}</p>
+      <div class="hero__actions">
+        <a href="#contacts1" class="btn btn--primary">{{ hero.cta_primary }}</a>
+        <a href="#services1" class="btn btn--outline">{{ hero.cta_secondary }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about section-wave" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__intro">
+        <div class="mascot-wrap about__mascot-wrap" aria-hidden="true">
+          {% include "partials/site_image.html" with key="about_mascot_side" class="mascot about__mascot about__mascot--side" width="160" height="245" loading="lazy" decoding="async" %}
+          {% include "partials/site_image.html" with key="about_mascot_center" class="mascot about__mascot about__mascot--center" width="160" height="274" loading="lazy" decoding="async" %}
+        </div>
+        <div class="about__text">
+          <span class="section-label">{{ about.label }}</span>
+          <h2 class="section-title">{{ about.title }}</h2>
+          <div class="about__paragraph">{{ about.paragraph_1|safe }}</div>
+          <div class="about__paragraph">{{ about.paragraph_2|safe }}</div>
+          <a href="#contacts1" class="btn btn--primary">{{ about.cta_text }}</a>
+        </div>
+      </div>
+      <div class="about__image">
+        {% if about.image %}
+        <img src="{{ about.image.url }}" alt="Клініка {{ site.site_name }}" width="800" height="1000" loading="lazy" decoding="async">
+        {% else %}
+        <picture>
+          <source type="image/webp" srcset="{% static 'assets/images/6782840094a94c35a8492428_optimized_1346.webp' %}">
+          <img src="{% static about.image_static %}" alt="Клініка {{ site.site_name }}" width="800" height="1000" loading="lazy" decoding="async">
+        </picture>
+        {% endif %}
+      </div>
+      <div class="about__pillars">
+        {% for pillar in about_pillars %}
+        <article class="feature-card">
+          <div class="feature-card__icon">
+            {% if pillar.icon == 'user' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            {% endif %}
+          </div>
+          <h3 class="feature-card__title">{{ pillar.title }}</h3>
+          <p class="feature-card__text">{{ pillar.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services1">
+  <div class="container">
+    <div class="section-head section-head--mascot">
+      <div>
+        <span class="section-label">{{ services_section.label }}</span>
+        <h2 class="section-title">{{ services_section.title }}</h2>
+        <p class="section-subtitle">{{ services_section.subtitle }}</p>
+      </div>
+      <div class="mascot-wrap services__mascot-wrap mascot-wrap--float" aria-hidden="true">
+        {% include "partials/site_image.html" with key="services_mascot" class="mascot services__mascot" width="130" height="212" loading="lazy" decoding="async" %}
+      </div>
+    </div>
+    <div class="services__grid services__grid--five">
+      {% for service in services %}
+      <article class="service-card{% if service.is_kids %} service-card--kids{% endif %}">
+        <div class="service-card__ring">{% include "partials/service_icon.html" with icon=service.icon %}</div>
+        <h3 class="service-card__title">{{ service.title }}</h3>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="braces-teaser section-wave" id="braces-teaser" aria-labelledby="braces-teaser-title">
+  <div class="container">
+    <div class="braces-teaser__grid">
+      <div class="braces-teaser__content">
+        <span class="section-label">{{ braces_teaser.label }}</span>
+        <h2 class="section-title" id="braces-teaser-title">{{ braces_teaser.title }}</h2>
+        <div class="braces-teaser__text">{{ braces_teaser.text|safe }}</div>
+        <div class="braces-teaser__actions">
+          <a href="{% url 'content:breketi' %}" class="btn btn--primary">{{ braces_teaser.cta_primary }}</a>
+          <a href="#contacts1" class="btn btn--outline">{{ braces_teaser.cta_secondary }}</a>
+        </div>
+      </div>
+      <div class="mascot-wrap braces-teaser__mascot-wrap" aria-hidden="true">
+        {% include "partials/site_image.html" with key="braces_teaser_mascot" class="mascot braces-teaser__mascot" width="220" height="337" loading="lazy" decoding="async" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts1">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">{{ contacts_section.label }}</span>
+      <h2 class="section-title">{{ contacts_section.title }}</h2>
+    </div>
+    <div class="contacts__layout">
+      <div class="contacts__cards contacts__cards--sitemap">
+        <div class="contacts__item">
+          <div class="contacts__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="contacts__label">{{ contacts_section.phone_label }}</p>
+            <p class="contacts__value"><a href="tel:{{ site.phone_raw }}">{{ site.phone }}</a></p>
+            <div class="contacts__actions">
+              <a href="tel:{{ site.phone_raw }}" class="btn btn--primary btn--sm">{{ contacts_section.call_button }}</a>
+            </div>
+          </div>
+        </div>
+        <div class="contacts__item">
+          <div class="contacts__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="contacts__label">{{ contacts_section.address_label }}</p>
+            <p class="contacts__value">{{ site.address }}</p>
+            <div class="contacts__actions">
+              <a href="{{ site.maps_url }}" class="btn btn--dark btn--sm" target="_blank" rel="noopener noreferrer">{{ contacts_section.maps_button }}</a>
+            </div>
+          </div>
+        </div>
+        <div class="contacts__item">
+          <div class="contacts__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <p class="contacts__label">{{ contacts_section.schedule_label }}</p>
+            <p class="contacts__value">{{ site.schedule }}</p>
+          </div>
+        </div>
+      </div>
+
+      {% include "partials/contacts_map.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/hero-bg.js' %}" defer></script>
+{% endblock %}

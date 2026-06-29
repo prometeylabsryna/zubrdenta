@@ -1,0 +1,17 @@
+<div class="contacts__map map-wrap">
+  <iframe
+    title="Карта — {{ site.site_name }}, {{ site.address_short }}"
+    src="{{ site.maps_embed_url }}"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    tabindex="-1">
+  </iframe>
+  <a
+    href="{{ site.maps_url }}"
+    class="contacts__map-link"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Відкрити {{ site.address }} в Google Maps">
+  </a>
+</div>

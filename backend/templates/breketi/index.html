@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static site_media %}
+
+{% block title %}Брекет-система — ЗубRoom{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block meta_keywords %}брекети, ортодонтія, Луцьк, стоматологія{% endblock %}
+{% block canonical %}{{ site_url }}/breketi{% endblock %}
+{% block og_url %}{{ site_url }}/breketi{% endblock %}
+{% block og_title %}Брекет-система — ЗубRoom{% endblock %}
+{% block og_description %}{{ meta_description }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/breketi.css' %}">
+{% endblock %}
+
+{% block body_class %}page-breketi{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalProcedure",
+  "name": "Брекет-система",
+  "description": "{{ breketi_page.hero_text|escapejs }}",
+  "provider": {
+    "@type": "Dentist",
+    "name": "{{ site.site_name|escapejs }}",
+    "telephone": "{{ site.phone_raw }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "вулиця Кравчука, 17",
+      "addressLocality": "Луцьк",
+      "addressCountry": "UA"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--photo page-hero--center">
+  <div class="page-hero__bg" aria-hidden="true">
+    {% include "partials/site_image.html" with key="breketi_hero" alt="" width="1400" height="600" fetchpriority="high" class="" %}
+    <div class="page-hero__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="page-hero__inner page-hero__inner--center">
+      <span class="section-label">{{ breketi_page.hero_label }}</span>
+      <h1 class="section-title">{{ breketi_page.hero_title }}</h1>
+      <div class="page-hero__text">{{ breketi_page.hero_text|safe }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="breketi-intro" aria-label="Знайомство з ортодонтією">
+  <div class="container">
+    <div class="breketi-intro__inner">
+      <div class="breketi-intro__mascot-wrap" aria-hidden="true">
+        {% include "partials/site_image.html" with key="breketi_intro_mascot" class="breketi-intro__mascot mascot" width="160" height="188" loading="lazy" decoding="async" %}
+      </div>
+      <div class="breketi-intro__text">{{ breketi_page.intro_text|safe }}</div>
+    </div>
+  </div>
+</section>
+
+{% for group in bracket_groups %}
+<section class="breketi-section" aria-labelledby="breketi-{{ group.group_type }}">
+  <div class="container">
+    <header class="breketi-section__intro">
+      <h2 class="breketi-group__title" id="breketi-{{ group.group_type }}">{{ group.title }}</h2>
+      <p class="breketi-section__lead">{{ group.lead }}</p>
+    </header>
+    <div class="breketi-stage{% if group.group_type == 'fixation' %} breketi-stage--solo{% endif %}">
+      {% if group.group_type == 'material' %}
+      <div class="breketi-stage__mascot" aria-hidden="true">
+        {% include "partials/site_image.html" with key="breketi_stage_mascot" class="breketi-stage__mascot-img mascot" width="160" height="222" loading="lazy" decoding="async" %}
+      </div>
+      {% endif %}
+      <div class="breketi-stage__content">
+        <div class="breketi-grid{% if group.group_type == 'fixation' %} breketi-grid--two{% endif %}">
+          {% for bracket in group.types.all %}
+          {% if bracket.is_active %}
+          <article class="breketi-card" id="{{ bracket.slug }}">
+            <button class="breketi-card__header" type="button" aria-expanded="false">
+              <span class="breketi-card__title">{{ bracket.title }}</span>
+              <span class="breketi-card__toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="breketi-card__body">
+              <div class="breketi-card__content">
+                <div class="breketi-card__content-inner">{{ bracket.description|safe }}</div>
+              </div>
+            </div>
+          </article>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="breketi-cta" aria-labelledby="breketi-cta-title">
+  <div class="container">
+    <div class="breketi-cta__inner">
+      <div class="breketi-cta__mascot-wrap mascot-wrap--float" aria-hidden="true">
+        {% include "partials/site_image.html" with key="breketi_cta_mascot" class="breketi-cta__mascot mascot" width="140" height="194" loading="lazy" decoding="async" %}
+      </div>
+      <span class="section-label">{{ breketi_page.cta_label }}</span>
+      <h2 class="section-title" id="breketi-cta-title">{{ breketi_page.cta_title }}</h2>
+      <div class="breketi-cta__text">{{ breketi_page.cta_text|safe }}</div>
+      <div class="breketi-cta__actions">
+        <a href="tel:{{ site.phone_raw }}" class="btn btn--primary">{{ breketi_page.cta_call_button }}</a>
+        <a href="{% url 'core:home' %}#contacts1" class="btn btn--outline">{{ breketi_page.cta_contacts_button }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/breketi.js' %}" defer></script>
+{% endblock %}

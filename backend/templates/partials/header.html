@@ -1,0 +1,36 @@
+{% load static site_media %}
+<header class="header" role="banner">
+  <div class="container header__inner">
+    <a href="{% url 'core:home' %}" class="header__logo" aria-label="{{ site.site_name }} — головна">
+      {% include "partials/site_image.html" with key="logo" alt="{{ site.site_name }}" width="455" height="278" %}
+    </a>
+
+    <nav class="header__nav" aria-label="Головна навігація">
+      <ul class="header__links">
+        <li><a href="{% url 'core:home' %}#about" class="header__link{% if active_nav == 'about' %} is-active{% endif %}">{{ site.nav_about }}</a></li>
+        <li><a href="{% url 'core:home' %}#services1" class="header__link{% if active_nav == 'services' %} is-active{% endif %}">{{ site.nav_services }}</a></li>
+        <li><a href="{% url 'content:breketi' %}" class="header__link{% if active_nav == 'breketi' %} is-active{% endif %}">{{ site.nav_braces }}</a></li>
+        <li><a href="{% url 'core:home' %}#contacts1" class="header__link{% if active_nav == 'contacts' %} is-active{% endif %}">{{ site.nav_contacts }}</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a href="tel:{{ site.phone_raw }}" class="header__phone">{{ site.phone }}</a>
+      <a href="{% url 'core:home' %}#contacts1" class="btn btn--primary header__cta">{{ site.header_cta }}</a>
+      <div class="header__socials">
+        <a href="{{ site.instagram_url }}" class="header__social" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          {% include "partials/icons/instagram.svg" %}
+        </a>
+        <a href="{{ site.telegram_url }}" class="header__social" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+          {% include "partials/icons/telegram.svg" %}
+        </a>
+      </div>
+    </div>
+
+    <button class="header__burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+*.egg-info/
+.pytest_cache/
+
+# Django / secrets
+backend/.env
+backend/db.sqlite3
+backend/staticfiles/
+backend/media/
+*.log
+
+# Legacy / local drafts
+start_layout/
+subr/
+subr_back/

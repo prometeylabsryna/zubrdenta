@@ -1,0 +1,57 @@
+{
+	email {$CADDY_EMAIL}
+}
+
+# HTTP: домен → HTTPS; IP → сайт без SSL (до налаштування DNS)
+http://:80 {
+	@domain host {$DOMAIN} www.{$DOMAIN}
+	redir @domain https://{host}{uri} permanent
+
+	encode gzip zstd
+
+	handle_path /static/* {
+		root * /var/www/static
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle_path /media/* {
+		root * /var/www/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	reverse_proxy web:8000 {
+		header_up Host {$DOMAIN}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto https
+	}
+}
+
+{$DOMAIN} {
+	encode gzip zstd
+
+	handle_path /static/* {
+		root * /var/www/static
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle_path /media/* {
+		root * /var/www/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	reverse_proxy web:8000 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

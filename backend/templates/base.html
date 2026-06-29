@@ -1,0 +1,59 @@
+{% load static site_media %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <title>{% block title %}{{ page_title|default:site.site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.meta_description }}{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}ЗубRoom, Луцьк{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f37021">
+  <link rel="canonical" href="{% block canonical %}{{ site_url }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{% block og_url %}{{ site_url }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title|default:site.site_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.meta_description }}{% endblock %}">
+  <meta property="og:image" content="{{ site_url }}{% site_image_url site_images 'og_image' %}">
+  <link rel="icon" href="{% site_image_url site_images 'favicon_32' %}?v=10" type="image/png" sizes="32x32">
+  <link rel="icon" href="{% site_image_url site_images 'favicon_16' %}?v=10" type="image/png" sizes="16x16">
+  <link rel="icon" href="{% static 'assets/images/brand/favicon-48.png' %}?v=10" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="{% site_image_url site_images 'apple_touch' %}?v=10" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap"></noscript>
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  {% block page_css %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/design.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+  <link rel="stylesheet" href="{% static 'css/mascot.css' %}">
+  {% static 'css/extras.css' as extras_css %}
+  {% static 'css/brand-icons.css' as brand_icons_css %}
+  {% include "partials/deferred_stylesheet.html" with href=extras_css only %}
+  {% include "partials/deferred_stylesheet.html" with href=brand_icons_css only %}
+  <link rel="stylesheet" href="{% static 'css/brand-footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  {% block structured_data %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "partials/header.html" %}
+  {% include "partials/mobile_menu.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/floating_call.html" %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/animations.js' %}" defer></script>
+  {% block page_js %}{% endblock %}
+</body>
+</html>

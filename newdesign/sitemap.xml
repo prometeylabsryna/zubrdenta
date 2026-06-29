@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Головна сторінка -->
+  <url>
+    <loc>https://zubroom.com.ua/</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Секція: Про нас (анкор на головній) -->
+  <url>
+    <loc>https://zubroom.com.ua/#about</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Секція: Послуги (анкор на головній) -->
+  <url>
+    <loc>https://zubroom.com.ua/#services1</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Секція: Контакти (анкор на головній) -->
+  <url>
+    <loc>https://zubroom.com.ua/#contacts1</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Окрема сторінка: Брекет-система -->
+  <url>
+    <loc>https://zubroom.com.ua/breketi</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

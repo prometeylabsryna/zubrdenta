@@ -1,0 +1,5 @@
+User-agent: *
+Sitemap: https://zubroom.com.ua/sitemap.xml
+Disallow: /.sw_/_host_/_replacer_
+# reserved
+

@@ -1,0 +1,427 @@
+[
+{
+  "model": "core.sitesettings",
+  "pk": 1,
+  "fields": {
+    "site_name": "ЗубRoom",
+    "phone": "+38 (095) 529 7255",
+    "phone_raw": "+380955297255",
+    "email": "stom.onishchuk@gmail.com",
+    "address": "м. Луцьк, вул. Кравчука, 17",
+    "address_short": "вул. Кравчука, 17, м. Луцьк",
+    "schedule": "Пн – Пт: 08:00–22:00",
+    "instagram_url": "https://www.instagram.com/stomatologiya_onishchuka",
+    "telegram_url": "https://t.me/+380955297255",
+    "zubroom_url": "https://zubroom.com.ua",
+    "maps_url": "https://www.google.com/maps/place/%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%8F+%D0%9E%D0%BD%D1%96%D1%89%D1%83%D0%BA%D0%B0/@50.7633323,25.3589609,17z/data=!3m1!4b1!4m6!3m5!1s0x4725976cb6a676bb%3A0x6c353a802a4bc9cc!8m2!3d50.7633323!4d25.3589609!16s%2Fg%2F11fn58f49q",
+    "maps_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2523.660296093313!!2d25.3589609!3d50.7633323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!!1s0x4725976cb6a676bb%3A0x6c353a802a4bc9cc!2z0KHRgtC-0LzQsNGC0L7Qu9C-0LPRltGPINCe0L3RltGJ0YPQutCw!5e0!3m2!1suk!2sua!4v1736524965805!5m2!1suk!2sua",
+    "meta_description": "Наша стоматологічна клініка — це місце, де ми піклуємося про ваше здоров'я і комфорт. Ми використовуємо сучасні технології, дотримуємося високих стандартів лікування та постійно вдосконалюємо наші підходи.",
+    "nav_about": "Про нас",
+    "nav_services": "Послуги",
+    "nav_braces": "Брекети",
+    "nav_contacts": "Контакти",
+    "nav_braces_mobile": "Брекет-система",
+    "header_cta": "Записатися",
+    "mobile_cta": "Записатися на прийом",
+    "zubroom_link_text": "zubroom.com.ua",
+    "footer_copyright": "ЗубRoom",
+    "updated_at": "2026-06-25T09:37:32.148Z"
+  }
+},
+{
+  "model": "content.herosection",
+  "pk": 1,
+  "fields": {
+    "badge": "ЗубRoom · Луцьк",
+    "title_prefix": "Ваш шлях до",
+    "title_highlight": "ідеальної посмішки",
+    "title_suffix": "починається тут",
+    "text": "Лікування, профілактика, естетика — усе для здоров'я ваших зубів.",
+    "cta_primary": "Записатися на прийом",
+    "cta_secondary": "Наші послуги",
+    "updated_at": "2026-06-25T09:37:53.072Z"
+  }
+},
+{
+  "model": "content.aboutsection",
+  "pk": 1,
+  "fields": {
+    "label": "Про нас",
+    "title": "ЗубRoom",
+    "paragraph_1": "<p>Наша стоматологічна клініка &mdash; це місце, де ми піклуємося про ваше здоров'я і комфорт. Ми використовуємо сучасні технології, дотримуємося високих стандартів лікування та постійно вдосконалюємо наші підходи.</p>",
+    "paragraph_2": "<p>У нашій команді працюють досвідчені спеціалісти, які з турботою та індивідуальним підходом допоможуть вам досягти ідеальної усмішки. Клініка оснащена новітнім обладнанням, яке дозволяє проводити точну діагностику, безболісне лікування та створювати протези найвищої якості.</p>",
+    "image": "",
+    "image_static": "assets/images/6782840094a94c35a8492428_optimized_1346.jpg",
+    "cta_text": "Зв'язатися з нами",
+    "updated_at": "2026-06-25T10:50:28.870Z"
+  }
+},
+{
+  "model": "content.aboutpillar",
+  "pk": 1,
+  "fields": {
+    "title": "Індивідуальний підхід",
+    "text": "Розробляємо плани лікування з урахуванням ваших потреб та побажань.",
+    "icon": "user",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.aboutpillar",
+  "pk": 2,
+  "fields": {
+    "title": "Комфорт та турбота",
+    "text": "Забезпечуємо затишну атмосферу і уважне ставлення до кожного пацієнта.",
+    "icon": "heart",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.servicessection",
+  "pk": 1,
+  "fields": {
+    "label": "Послуги",
+    "title": "Стоматологічні послуги",
+    "subtitle": "Повний спектр стоматологічних послуг для всієї родини",
+    "updated_at": "2026-06-25T10:39:09.293Z"
+  }
+},
+{
+  "model": "content.service",
+  "pk": 1,
+  "fields": {
+    "title": "Ортодонтія",
+    "icon": "layers",
+    "order": 1,
+    "is_active": true,
+    "is_kids": false
+  }
+},
+{
+  "model": "content.service",
+  "pk": 2,
+  "fields": {
+    "title": "Терапевтична стоматологія",
+    "icon": "pulse",
+    "order": 2,
+    "is_active": true,
+    "is_kids": false
+  }
+},
+{
+  "model": "content.service",
+  "pk": 3,
+  "fields": {
+    "title": "Ортопедична стоматологія",
+    "icon": "grid",
+    "order": 3,
+    "is_active": true,
+    "is_kids": false
+  }
+},
+{
+  "model": "content.service",
+  "pk": 4,
+  "fields": {
+    "title": "Хірургічна стоматологія",
+    "icon": "wrench",
+    "order": 4,
+    "is_active": true,
+    "is_kids": false
+  }
+},
+{
+  "model": "content.service",
+  "pk": 5,
+  "fields": {
+    "title": "Дитяча стоматологія",
+    "icon": "kids",
+    "order": 5,
+    "is_active": true,
+    "is_kids": true
+  }
+},
+{
+  "model": "content.bracesteaser",
+  "pk": 1,
+  "fields": {
+    "label": "Ортодонтія",
+    "title": "Брекет-системи для ідеальної посмішки",
+    "text": "Металеві, керамічні та сапфірові брекети — лігуючі та самолігуючі системи. Підберемо оптимальний варіант саме для вас.",
+    "cta_primary": "Детальніше про брекети",
+    "cta_secondary": "Записатися",
+    "updated_at": "2026-06-25T09:37:53.074Z"
+  }
+},
+{
+  "model": "content.contactssection",
+  "pk": 1,
+  "fields": {
+    "label": "Контакти",
+    "title": "Зв'яжіться з нами",
+    "phone_label": "Телефон",
+    "email_label": "Email",
+    "website_label": "Сайт",
+    "address_label": "Адреса",
+    "schedule_label": "Графік роботи",
+    "call_button": "Подзвонити",
+    "maps_button": "Google Maps",
+    "footer_contacts_label": "Контакти",
+    "footer_nav_label": "Навігація",
+    "updated_at": "2026-06-25T10:39:09.294Z"
+  }
+},
+{
+  "model": "content.breketipage",
+  "pk": 1,
+  "fields": {
+    "hero_label": "Ортодонтія",
+    "hero_title": "Про брекет-системи",
+    "hero_text": "Брекети — це спеціальна система для вирівнювання зубів та виправлення прикусу. Оберіть тип системи, який найкраще підходить саме вам.",
+    "intro_text": "Допоможемо обрати брекет-систему, яка підійде саме вам — від надійних металевих до майже непомітних сапфірових",
+    "cta_title": "Готові до ідеальної посмішки?",
+    "cta_text": "Запишіться на консультацію — наш ортодонт підбере брекет-систему, яка найкраще підійде саме вам.",
+    "cta_label": "Запис",
+    "cta_call_button": "Подзвонити",
+    "cta_contacts_button": "Контакти",
+    "meta_description": "Брекет-системи в ЗубRoom, Луцьк: металеві, керамічні, сапфірові брекети, лігуючі та самолігуючі системи.",
+    "updated_at": "2026-06-25T09:37:53.099Z"
+  }
+},
+{
+  "model": "content.bracketgroup",
+  "pk": 1,
+  "fields": {
+    "group_type": "material",
+    "title": "За матеріалом",
+    "lead": "Три типи брекетів — різна естетика, надійність і вартість",
+    "order": 1
+  }
+},
+{
+  "model": "content.bracketgroup",
+  "pk": 2,
+  "fields": {
+    "group_type": "fixation",
+    "title": "За кріпленням",
+    "lead": "Лігуючі або самолігуючі — залежно від ваших потреб і стилю життя",
+    "order": 2
+  }
+},
+{
+  "model": "content.brackettype",
+  "pk": 1,
+  "fields": {
+    "group": 1,
+    "title": "Металеві брекети",
+    "slug": "metalevi-brekety",
+    "description": "Виготовляються з медичної сталі. Найпоширеніші та найнадійніші. Вони добре тримаються на зубах пацієнта, добре очищаються, зручні, так як мають невелику товщину, а також доступні за ціною.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.brackettype",
+  "pk": 2,
+  "fields": {
+    "group": 1,
+    "title": "Керамічні брекети",
+    "slug": "keramichni-brekety",
+    "description": "Ці ортодонтичні конструкції виготовлені з кераміки. Вони виглядають більш естетично, оскільки менше помітні на зубах. Їхній колір максимально наближений до кольору зубів. Проте такі системи дорожчі, ніж металеві, проте така брекет-система займає більше часу лікування.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.brackettype",
+  "pk": 3,
+  "fields": {
+    "group": 1,
+    "title": "Сапфірові брекети",
+    "slug": "safirovi-brekety",
+    "description": "Виготовлені з штучно вирощених кристалів сапфіра. Ідеальний вибір для тих, кому дуже важливим є зовнішній вигляд. Вони практично непомітні для оточуючих, не фарбуються під час носіння та залишаються повністю прозорими. Крім цього, на них не накопичується наліт, вони гіпоалергенні, довговічні та прості у догляді. Недоліками є їх висока вартість та триваліший термін лікування.",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.brackettype",
+  "pk": 4,
+  "fields": {
+    "group": 2,
+    "title": "Лігуючі системи",
+    "slug": "liguyuchi-systemy",
+    "description": "Конструкція таких систем вбачає наявність лігатур. Лігатури (резиночки) надійно тримають дугу в пазах брекетів. Лігатурні системи можуть мати оригінальний вигляд за рахунок застосування лігатур різних кольорів, що є додатковим стимулом для дітей та підлітків до лікування. Такі ортодонтичні конструкції передбачають відвідування ортодонта кожного місяця для заміни лігатур.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.brackettype",
+  "pk": 5,
+  "fields": {
+    "group": 2,
+    "title": "Самолігуючі системи",
+    "slug": "samoliguyuchi-systemy",
+    "description": "Більш сучасні системи, в яких дуга кріпиться до брекета за допомогою спеціального замка. Такі ортодонтичні конструкції виглядають акуратніше та естетичніше. З такими брекет-системами відвідувати лікаря для корекції потрібно рідше – приблизно один раз на 2–3 місяці.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 1,
+  "fields": {
+    "key": "logo",
+    "image": "",
+    "static_path": "assets/images/zubroom-logo.svg",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.295Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 2,
+  "fields": {
+    "key": "og_image",
+    "image": "",
+    "static_path": "assets/images/677da6088532759dfbd940ee_optimized_1087.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.295Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 3,
+  "fields": {
+    "key": "favicon_16",
+    "image": "",
+    "static_path": "assets/images/brand/favicon-16.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.296Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 4,
+  "fields": {
+    "key": "favicon_32",
+    "image": "",
+    "static_path": "assets/images/brand/favicon-32.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.297Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 5,
+  "fields": {
+    "key": "apple_touch",
+    "image": "",
+    "static_path": "assets/images/brand/apple-touch-180.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.301Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 6,
+  "fields": {
+    "key": "about_mascot_side",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-point-right.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.304Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 7,
+  "fields": {
+    "key": "about_mascot_center",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-standing.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.305Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 8,
+  "fields": {
+    "key": "services_mascot",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-thumbs-up.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.308Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 9,
+  "fields": {
+    "key": "braces_teaser_mascot",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-point-left.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.309Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 10,
+  "fields": {
+    "key": "breketi_hero",
+    "image": "",
+    "static_path": "assets/images/breketi-page-hero.jpg",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.310Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 11,
+  "fields": {
+    "key": "breketi_intro_mascot",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-braces-closeup.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.311Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 12,
+  "fields": {
+    "key": "breketi_stage_mascot",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-braces-thumbs-up.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.312Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 13,
+  "fields": {
+    "key": "breketi_cta_mascot",
+    "image": "",
+    "static_path": "assets/images/mascots/zubr-braces-thumbs-up.png",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.313Z"
+  }
+},
+{
+  "model": "content.siteimage",
+  "pk": 14,
+  "fields": {
+    "key": "footer_waves",
+    "image": "",
+    "static_path": "assets/images/brand/footer-waves.jpg",
+    "alt_text": "",
+    "updated_at": "2026-06-25T10:39:09.316Z"
+  }
+}
+]

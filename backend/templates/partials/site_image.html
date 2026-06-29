@@ -1,0 +1,28 @@
+{% load site_media %}
+{% site_image_sources site_images key as sources %}
+{% if sources.webp %}
+<picture>
+  <source type="image/webp" srcset="{{ sources.webp }}">
+  <img
+    src="{{ sources.fallback }}"
+    alt="{{ alt|default:'' }}"
+    {% if class %}class="{{ class }}"{% endif %}
+    {% if width %}width="{{ width }}"{% endif %}
+    {% if height %}height="{{ height }}"{% endif %}
+    {% if loading %}loading="{{ loading }}"{% endif %}
+    {% if decoding %}decoding="{{ decoding }}"{% endif %}
+    {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+  >
+</picture>
+{% else %}
+<img
+  src="{{ sources.fallback }}"
+  alt="{{ alt|default:'' }}"
+  {% if class %}class="{{ class }}"{% endif %}
+  {% if width %}width="{{ width }}"{% endif %}
+  {% if height %}height="{{ height }}"{% endif %}
+  {% if loading %}loading="{{ loading }}"{% endif %}
+  {% if decoding %}decoding="{{ decoding }}"{% endif %}
+  {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+>
+{% endif %}

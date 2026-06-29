@@ -1,0 +1,271 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, var(--reveal-offset), 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translate3d(0, 16px, 0);
+    }
+
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes float-gentle {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+
+  @keyframes call-ring-expand {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+
+    100% {
+      transform: scale(1.28);
+      opacity: 0;
+    }
+  }
+
+  @keyframes call-phone-ring {
+    0%,
+    45%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    5% {
+      transform: rotate(-14deg);
+    }
+
+    10% {
+      transform: rotate(14deg);
+    }
+
+    15% {
+      transform: rotate(-12deg);
+    }
+
+    20% {
+      transform: rotate(12deg);
+    }
+
+    25% {
+      transform: rotate(-8deg);
+    }
+
+    30% {
+      transform: rotate(8deg);
+    }
+
+    35% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes call-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.92);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes ring-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(1.06);
+      opacity: 0.88;
+    }
+  }
+
+  .header {
+    animation: slide-down 0.55s var(--ease-out) forwards;
+  }
+
+  .hero__badge {
+    animation: hero-rise 0.7s var(--ease-out) 0.1s both;
+  }
+
+  .hero__title {
+    animation: hero-rise 0.75s var(--ease-out) 0.22s both;
+  }
+
+  .hero__text {
+    animation: hero-rise 0.75s var(--ease-out) 0.34s both;
+  }
+
+  .hero__actions {
+    animation: hero-rise 0.75s var(--ease-out) 0.46s both;
+  }
+
+  .page-hero__inner > .section-label {
+    animation: hero-rise 0.65s var(--ease-out) 0.08s both;
+  }
+
+  .page-hero__inner > .section-title {
+    animation: hero-rise 0.7s var(--ease-out) 0.18s both;
+  }
+
+  .page-hero__inner > .page-hero__text {
+    animation: hero-rise 0.7s var(--ease-out) 0.3s both;
+  }
+
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-offset), 0);
+    transition:
+      opacity var(--reveal-duration) var(--ease-out),
+      transform var(--reveal-duration) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-ready .reveal--left {
+    transform: translate3d(calc(var(--reveal-offset) * -1), 0, 0);
+  }
+
+  .reveal-ready .reveal--scale {
+    transform: scale(0.96);
+  }
+
+  .reveal-ready .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .reveal-ready .reveal.is-visible.feature-card:hover,
+  .reveal-ready .reveal.is-visible.service-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .service-card:hover .service-card__ring {
+    animation: ring-pulse 1.6s var(--ease-in-out) infinite;
+  }
+
+  .service-card__ring {
+    will-change: transform, opacity;
+  }
+
+  .floating-call {
+    animation:
+      call-enter 0.65s var(--ease-out) 0.8s forwards,
+      float-gentle 3s var(--ease-in-out) 2s infinite;
+    will-change: transform;
+  }
+
+  .floating-call::before {
+    animation: call-ring-expand 2.8s var(--ease-out) 1.4s infinite;
+    will-change: transform, opacity;
+  }
+
+  .floating-call::after {
+    animation: call-ring-expand 2.8s var(--ease-out) 2.9s infinite;
+    will-change: transform, opacity;
+  }
+
+  .floating-call svg {
+    animation: call-phone-ring 3.5s ease-in-out 2.2s infinite;
+    will-change: transform;
+  }
+
+  .floating-call:hover::before,
+  .floating-call:hover::after,
+  .floating-call:focus-visible::before,
+  .floating-call:focus-visible::after {
+    animation-play-state: paused;
+    opacity: 0;
+  }
+
+  .floating-call:hover svg,
+  .floating-call:focus-visible svg {
+    animation-play-state: paused;
+    transform: rotate(0deg);
+  }
+
+  .mobile-menu.is-open .mobile-menu__phone {
+    animation: fade-up 0.45s var(--ease-out) 0.08s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__links li:nth-child(1) .mobile-menu__link {
+    animation: fade-up 0.45s var(--ease-out) 0.12s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__links li:nth-child(2) .mobile-menu__link {
+    animation: fade-up 0.45s var(--ease-out) 0.18s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__links li:nth-child(3) .mobile-menu__link {
+    animation: fade-up 0.45s var(--ease-out) 0.24s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__links li:nth-child(4) .mobile-menu__link {
+    animation: fade-up 0.45s var(--ease-out) 0.3s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__cta {
+    animation: fade-up 0.45s var(--ease-out) 0.36s forwards;
+  }
+
+  .mobile-menu.is-open .mobile-menu__socials {
+    animation: fade-in 0.4s var(--ease-out) 0.42s forwards;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-ready .reveal {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+  }
+}
