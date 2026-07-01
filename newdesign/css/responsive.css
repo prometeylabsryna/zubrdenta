@@ -161,7 +161,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    max-width: 100%;
+    max-width: min(100%, 520px);
     width: 100%;
     padding: clamp(32px, 7vw, 56px) 0 clamp(16px, 4vw, 28px);
     text-align: left;
@@ -178,18 +178,18 @@
   }
 
   .hero__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
+    align-self: center;
+    flex-direction: column;
     align-items: center;
-    width: auto;
+    width: 100%;
     max-width: 100%;
     gap: 12px;
   }
 
   .hero__actions .btn {
-    width: auto;
-    flex: 0 1 auto;
-    max-width: 100%;
+    width: 100%;
+    max-width: min(100%, 320px);
+    flex: 0 0 auto;
     justify-content: center;
   }
 

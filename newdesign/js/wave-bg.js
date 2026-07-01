@@ -92,7 +92,10 @@
       return;
     }
 
-    heroSvg.setAttribute("preserveAspectRatio", "xMaxYMid slice");
+    heroSvg.setAttribute(
+      "preserveAspectRatio",
+      isMobile ? "xMinYMid slice" : "xMaxYMid slice"
+    );
   }
 
   function onResize() {
