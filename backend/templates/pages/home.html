@@ -2,6 +2,7 @@
 {% load static site_media %}
 
 {% block page_css %}
+<link rel="stylesheet" href="{% static 'css/wave-bg.css' %}">
 <link rel="stylesheet" href="{% static 'css/hero-bg.css' %}">
 {% endblock %}
 
@@ -41,17 +42,9 @@
 {% block content %}
 <section class="hero is-hero-ready" aria-label="Головний банер">
   <div class="hero__bg" aria-hidden="true">
-    <div class="hero__waves-wrap">
-      <svg class="hero__waves" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
-        <path class="hero__wave hero__wave--1" fill="var(--hero-wave-1)" d="M1440,0 L1440,900 L320,900 C460,760 580,620 660,480 C740,340 860,180 1040,70 C1160,10 1320,0 1440,0 Z"/>
-        <path class="hero__wave hero__wave--2" fill="var(--hero-wave-2)" d="M1440,0 L1440,900 L420,900 C540,770 660,630 740,490 C820,350 940,200 1100,85 C1200,25 1340,0 1440,0 Z"/>
-        <path class="hero__wave hero__wave--3" fill="var(--hero-wave-3)" d="M1440,0 L1440,900 L520,900 C640,780 760,640 840,500 C920,360 1040,210 1180,95 C1270,35 1380,0 1440,0 Z"/>
-        <path class="hero__wave-accent" fill="var(--hero-wave-3)" d="M0,0 C140,0 230,50 270,140 C310,230 170,200 80,150 C35,125 0,85 0,0 Z"/>
-      </svg>
-      <div class="hero__ambient">
-        <div class="hero__ambient-glow hero__ambient-glow--1"></div>
-        <div class="hero__ambient-glow hero__ambient-glow--2"></div>
-        <div class="hero__ambient-shine"></div>
+    <div class="wave-bg wave-bg--hero">
+      <div class="wave-bg__inner">
+        {% include "partials/wave_bg_svg.html" %}
       </div>
     </div>
     <div class="hero__overlay"></div>
@@ -87,11 +80,13 @@
       </div>
       <div class="about__image">
         {% if about.image %}
-        <img src="{{ about.image.url }}" alt="Клініка {{ site.site_name }}" width="800" height="1000" loading="lazy" decoding="async">
+        <img src="{{ about.image.url }}" alt="Клініка {{ site.site_name }}" width="800" height="1000" loading="lazy"
+          decoding="async">
         {% else %}
         <picture>
           <source type="image/webp" srcset="{% static 'assets/images/6782840094a94c35a8492428_optimized_1346.webp' %}">
-          <img src="{% static about.image_static %}" alt="Клініка {{ site.site_name }}" width="800" height="1000" loading="lazy" decoding="async">
+          <img src="{% static about.image_static %}" alt="Клініка {{ site.site_name }}" width="800" height="1000"
+            loading="lazy" decoding="async">
         </picture>
         {% endif %}
       </div>
@@ -100,9 +95,15 @@
         <article class="feature-card">
           <div class="feature-card__icon">
             {% if pillar.icon == 'user' %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
             {% else %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
             {% endif %}
           </div>
           <h3 class="feature-card__title">{{ pillar.title }}</h3>
@@ -166,7 +167,10 @@
       <div class="contacts__cards contacts__cards--sitemap">
         <div class="contacts__item">
           <div class="contacts__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
           </div>
           <div>
             <p class="contacts__label">{{ contacts_section.phone_label }}</p>
@@ -178,19 +182,25 @@
         </div>
         <div class="contacts__item">
           <div class="contacts__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
           </div>
           <div>
             <p class="contacts__label">{{ contacts_section.address_label }}</p>
             <p class="contacts__value">{{ site.address }}</p>
             <div class="contacts__actions">
-              <a href="{{ site.maps_url }}" class="btn btn--dark btn--sm" target="_blank" rel="noopener noreferrer">{{ contacts_section.maps_button }}</a>
+              <a href="{{ site.maps_url }}" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">{{ contacts_section.maps_button }}</a>
             </div>
           </div>
         </div>
         <div class="contacts__item">
           <div class="contacts__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
           </div>
           <div>
             <p class="contacts__label">{{ contacts_section.schedule_label }}</p>
@@ -203,8 +213,4 @@
     </div>
   </div>
 </section>
-{% endblock %}
-
-{% block page_js %}
-<script src="{% static 'js/hero-bg.js' %}" defer></script>
 {% endblock %}

@@ -1,12 +1,15 @@
 <div class="contacts__map map-wrap">
-  <iframe
-    title="Карта — {{ site.site_name }}, {{ site.address_short }}"
-    src="{{ site.maps_embed_url }}"
-    allowfullscreen=""
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
-    tabindex="-1">
-  </iframe>
+  <div class="contacts__map__frame">
+    <iframe
+      title="Карта — {{ site.site_name }}, {{ site.address_short }}"
+      src="{{ site.maps_embed_url }}"
+      loading="lazy"
+      allowfullscreen=""
+      referrerpolicy="no-referrer-when-downgrade"
+      scrolling="no"
+      tabindex="-1">
+    </iframe>
+  </div>
   <a
     href="{{ site.maps_url }}"
     class="contacts__map-link"

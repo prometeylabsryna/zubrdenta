@@ -6,8 +6,8 @@
     return;
   }
 
-  var wrap = hero.querySelector(".hero__waves-wrap");
-  var waves = hero.querySelector(".hero__waves");
+  var wrap = hero.querySelector(".hero__blobs-wrap");
+  var blobs = hero.querySelector(".hero__blobs");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isMobile = window.matchMedia("(max-width: 767px)").matches;
   var parallaxEnabled = !reducedMotion && !isMobile && wrap;
@@ -28,10 +28,10 @@
   }
 
   function tick() {
-    currentX += (targetX - currentX) * 0.12;
-    currentY += (targetY - currentY) * 0.12;
+    currentX += (targetX - currentX) * 0.1;
+    currentY += (targetY - currentY) * 0.1;
     var dist = Math.sqrt(currentX * currentX + currentY * currentY);
-    var scale = 1 + Math.min(dist / 280, 0.045);
+    var scale = 1 + Math.min(dist / 280, 0.05);
     setParallax(currentX, currentY, scale);
 
     if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
@@ -57,8 +57,8 @@
     var relX = (event.clientX - rect.left) / rect.width - 0.5;
     var relY = (event.clientY - rect.top) / rect.height - 0.5;
 
-    targetX = relX * 42;
-    targetY = relY * 28;
+    targetX = relX * 48;
+    targetY = relY * 32;
     startTick();
   }
 
@@ -74,11 +74,11 @@
   }
 
   function updateSvgAnchor() {
-    if (!waves) {
+    if (!blobs) {
       return;
     }
 
-    waves.setAttribute(
+    blobs.setAttribute(
       "preserveAspectRatio",
       isMobile ? "xMidYMid slice" : "xMaxYMid slice"
     );

@@ -15,10 +15,7 @@
   <meta property="og:title" content="Брекет-система — ЗубRoom">
   <meta property="og:description" content="Металеві, керамічні та сапфірові брекети. Лігуючі та самолігуючі системи для вирівнювання зубів у Луцьку.">
   <meta property="og:image" content="https://zubroom.com.ua/assets/images/677da6088532759dfbd940ee_optimized_1087.png">
-  <link rel="icon" href="../assets/images/brand/favicon-32.png?v=10" type="image/png" sizes="32x32">
-  <link rel="icon" href="../assets/images/brand/favicon-16.png?v=10" type="image/png" sizes="16x16">
-  <link rel="icon" href="../assets/images/brand/favicon-48.png?v=10" type="image/png" sizes="48x48">
-  <link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-180.png?v=10" sizes="180x180">
+  <link rel="icon" href="../assets/images/brand/favicon.png?v=13" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,6 +29,7 @@
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/mascot.css">
   <link rel="stylesheet" href="../css/brand-icons.css">
+  <link rel="stylesheet" href="../css/wave-bg.css">
   <link rel="stylesheet" href="../css/brand-footer.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script type="application/ld+json">
@@ -300,6 +298,29 @@
   </main>
 
   <footer class="footer footer--brand" role="contentinfo">
+    <div class="footer__decor" aria-hidden="true">
+      <svg class="footer-decor__svg" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="footerSphereGradLeft" cx="38%" cy="68%" r="68%">
+            <stop offset="0%" stop-color="#fff3e8"/>
+            <stop offset="32%" stop-color="#f5b078"/>
+            <stop offset="68%" stop-color="#ef8a38" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#e87a30" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="footerSphereGradRight" cx="62%" cy="68%" r="68%">
+            <stop offset="0%" stop-color="#fff3e8"/>
+            <stop offset="32%" stop-color="#f5b078"/>
+            <stop offset="68%" stop-color="#ef8a38" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#e87a30" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path class="footer-decor__blob footer-decor__blob--peach" d="M1440,680 L1440,0 L1200,0 C1020,0 840,30 700,110 C560,220 480,360 470,520 C460,680 660,680 1440,680 Z"/>
+        <path class="footer-decor__blob footer-decor__blob--orange-3" d="M1440,0 L1440,220 C1360,200 1240,180 1160,220 C1080,260 1100,340 1180,390 C1260,440 1370,380 1440,300 L1440,0 Z"/>
+        <path class="footer-decor__blob footer-decor__blob--terra" d="M0,680 L0,430 C60,400 150,390 250,420 C380,460 440,550 490,630 C540,670 460,680 300,680 C160,680 0,680 0,680 Z"/>
+        <circle class="footer-decor__sphere footer-decor__sphere--left" cx="175" cy="640" r="210" fill="url(#footerSphereGradLeft)"/>
+        <circle class="footer-decor__sphere footer-decor__sphere--right" cx="1275" cy="635" r="195" fill="url(#footerSphereGradRight)"/>
+      </svg>
+    </div>
     <div class="container footer__body">
       <div class="footer__grid">
         <a href="../index.html" class="footer__logo" aria-label="ЗубRoom — головна">
@@ -338,8 +359,10 @@
           </div>
         </nav>
       </div>
+    </div>
 
-      <div class="footer__bottom">
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
         <div class="footer__legal">
           <p class="footer__copy">© 2026 ЗубRoom</p>
           <p class="footer__credit">
@@ -357,9 +380,6 @@
         </div>
       </div>
     </div>
-    <div class="footer__waves" aria-hidden="true">
-      <img src="../assets/images/brand/footer-waves.jpg" alt="" width="2480" height="579" loading="lazy" decoding="async">
-    </div>
   </footer>
 
   <a href="tel:+380955297255" class="floating-call" aria-label="Подзвонити">
@@ -367,6 +387,7 @@
     <span>Подзвонити</span>
   </a>
 
+  <script src="../js/wave-bg.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/animations.js" defer></script>
   <script src="../js/breketi.js" defer></script>

@@ -13,7 +13,7 @@
     { selector: ".feature-card", variant: "up", stagger: 100 },
     { selector: ".service-card", variant: "up", stagger: 70 },
     { selector: ".contacts__item", variant: "up", stagger: 90 },
-    { selector: ".contacts__map", variant: "scale" },
+    { selector: ".contacts__map", variant: "up" },
     { selector: ".breketi-group__title", variant: "up" },
     { selector: ".breketi-card", variant: "up", stagger: 80 }
   ];

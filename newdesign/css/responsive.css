@@ -13,6 +13,10 @@
     grid-template-columns: 1fr;
   }
 
+  .contacts {
+    --contacts-map-h: clamp(280px, 42vw, 380px);
+  }
+
   .about__image {
     aspect-ratio: 16 / 9;
     max-width: 100%;
@@ -73,13 +77,16 @@
   }
 
   .header__inner {
-    grid-template-columns: 1fr auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
   }
 
   .header__logo {
     padding: 2px 0;
     max-width: calc(100% - 56px);
+    justify-content: flex-start;
   }
 
   .header__logo img {
@@ -132,25 +139,56 @@
   }
 
   .hero {
-    align-items: flex-start;
+    align-items: center;
+    background: var(--wave-bg-base, #e6e4e0);
+  }
+
+  .hero .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-height: calc(100dvh - var(--header-height));
+    min-height: calc(100vh - var(--header-height));
+    padding-bottom: clamp(20px, 5vh, 40px);
+  }
+
+  .hero__bg {
+    opacity: 1;
   }
 
   .hero__content {
-    padding: clamp(20px, 5vw, 36px) 0 clamp(36px, 8vw, 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+    width: 100%;
+    padding: clamp(32px, 7vw, 56px) 0 clamp(16px, 4vw, 28px);
+    text-align: left;
+  }
+
+  .hero__badge {
+    position: static;
+    margin: 0 0 20px;
   }
 
   .hero__title,
   .hero__text {
-    text-shadow: 0 1px 2px rgba(58, 58, 58, 0.06);
+    text-shadow: none;
   }
 
   .hero__actions {
-    flex-direction: column;
-    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    gap: 12px;
   }
 
   .hero__actions .btn {
-    width: 100%;
+    width: auto;
+    flex: 0 1 auto;
     max-width: 100%;
     justify-content: center;
   }
@@ -205,9 +243,8 @@
     grid-template-columns: 1fr;
   }
 
-  .contacts__map.map-wrap {
-    aspect-ratio: 16 / 10;
-    max-height: none;
+  .contacts {
+    --contacts-map-h: clamp(220px, 58vw, 300px);
   }
 
   .header__socials {
@@ -232,6 +269,7 @@
 @supports (-webkit-touch-callout: none) {
   .hero {
     min-height: -webkit-fill-available;
+    background: var(--wave-bg-base, #e6e4e0);
   }
 
   .header {

@@ -113,9 +113,9 @@ class SiteImage(models.Model):
         defaults = {
             cls.ImageKey.LOGO: 'assets/images/zubroom-logo.svg',
             cls.ImageKey.OG_IMAGE: 'assets/images/677da6088532759dfbd940ee_optimized_1087.png',
-            cls.ImageKey.FAVICON_16: 'assets/images/brand/favicon-16.png',
-            cls.ImageKey.FAVICON_32: 'assets/images/brand/favicon-32.png',
-            cls.ImageKey.APPLE_TOUCH: 'assets/images/brand/apple-touch-180.png',
+            cls.ImageKey.FAVICON_16: 'assets/images/brand/favicon.png',
+            cls.ImageKey.FAVICON_32: 'assets/images/brand/favicon.png',
+            cls.ImageKey.APPLE_TOUCH: 'assets/images/brand/favicon.png',
             cls.ImageKey.ABOUT_MASCOT_SIDE: 'assets/images/mascots/zubr-point-right.png',
             cls.ImageKey.ABOUT_MASCOT_CENTER: 'assets/images/mascots/zubr-standing.png',
             cls.ImageKey.SERVICES_MASCOT: 'assets/images/mascots/zubr-thumbs-up.png',

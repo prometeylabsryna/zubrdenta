@@ -1,41 +1,14 @@
 .map-wrap {
+  width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-md);
-  aspect-ratio: 16 / 10;
   background: var(--color-bg);
-}
-
-.contacts__map.map-wrap {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  min-height: clamp(280px, 32vw, 360px);
-  max-height: clamp(340px, 38vw, 420px);
-  cursor: pointer;
-}
-
-.contacts__map-link {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .contacts__map-link:focus-visible {
   outline: 3px solid rgba(var(--color-brand-rgb), 0.55);
   outline-offset: 3px;
-}
-
-.contacts__map.map-wrap iframe {
-  pointer-events: none;
-}
-
-.map-wrap iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
 }
 
 .contacts__actions {

@@ -1,5 +1,8 @@
 {% load static site_media %}
 <footer class="footer footer--brand" role="contentinfo">
+  <div class="footer__decor" aria-hidden="true">
+    {% include "partials/wave_bg_footer_svg.html" %}
+  </div>
   <div class="container footer__body">
     <div class="footer__grid">
       <a href="{% url 'core:home' %}" class="footer__logo" aria-label="{{ site.site_name }} — головна">
@@ -38,8 +41,10 @@
         </div>
       </nav>
     </div>
+  </div>
 
-    <div class="footer__bottom">
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
       <div class="footer__legal">
         <p class="footer__copy">© {% now "Y" %} {{ site.footer_copyright }}</p>
         <p class="footer__credit">
@@ -56,8 +61,5 @@
         </a>
       </div>
     </div>
-  </div>
-  <div class="footer__waves" aria-hidden="true">
-    {% include "partials/site_image.html" with key="footer_waves" alt="" width="2480" height="579" loading="lazy" decoding="async" %}
   </div>
 </footer>

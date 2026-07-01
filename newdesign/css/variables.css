@@ -18,9 +18,15 @@
   --color-bg-soft: #f5f5f5;
   --color-border: rgba(117, 119, 119, 0.14);
 
-  --hero-wave-1: #ffc832;
-  --hero-wave-2: #f5a820;
-  --hero-wave-3: #f37021;
+  --wave-bg-base: #e6e4e0;
+  --wave-peach: #fce6d6;
+  --wave-terra: #e87a30;
+  --wave-accent: #e87a30;
+
+  --hero-bg-base: var(--wave-bg-base);
+  --hero-blob-peach: var(--wave-peach);
+  --hero-blob-terra: var(--wave-terra);
+  --hero-accent: var(--wave-accent);
 
   --color-success: #2d8a5e;
 

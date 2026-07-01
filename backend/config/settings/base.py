@@ -161,28 +161,9 @@ UNFOLD = {
     },
     'SITE_FAVICONS': [
         {
-            'rel': 'shortcut icon',
-            'href': lambda request: static('assets/images/brand/favicon-16.png') + '?v=10',
-            'type': 'image/png',
-            'sizes': '16x16',
-        },
-        {
             'rel': 'icon',
-            'href': lambda request: static('assets/images/brand/favicon-32.png') + '?v=10',
+            'href': lambda request: static('assets/images/brand/favicon.png') + '?v=13',
             'type': 'image/png',
-            'sizes': '32x32',
-        },
-        {
-            'rel': 'icon',
-            'href': lambda request: static('assets/images/brand/favicon-48.png') + '?v=10',
-            'type': 'image/png',
-            'sizes': '48x48',
-        },
-        {
-            'rel': 'apple-touch-icon',
-            'href': lambda request: static('assets/images/brand/apple-touch-180.png') + '?v=10',
-            'type': 'image/png',
-            'sizes': '180x180',
         },
     ],
     'SHOW_HISTORY': True,
