@@ -22,14 +22,13 @@
       try {
         var root = document.documentElement;
         var nav = navigator;
-        var conn = nav.connection || {};
-        if (
-          (nav.hardwareConcurrency || 99) <= 4 ||
-          (nav.deviceMemory || 99) <= 4 ||
-          conn.saveData ||
-          conn.effectiveType === "2g" ||
-          conn.effectiveType === "slow-2g"
-        ) {
+        var conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+        var saveData = !!conn.saveData;
+        var slowNet = conn.effectiveType === "2g" || conn.effectiveType === "slow-2g";
+        var lowMemory = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2;
+        var veryLowCpu = typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 2;
+
+        if (saveData || slowNet || lowMemory || veryLowCpu) {
           root.classList.add("is-perf-lite");
         }
       } catch (e) {}
