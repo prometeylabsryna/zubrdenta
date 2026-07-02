@@ -17,6 +17,25 @@
   <meta property="og:description" content="{% block og_description %}{{ site.meta_description }}{% endblock %}">
   <meta property="og:image" content="{{ site_url }}{% site_image_url site_images 'og_image' %}">
   {% include "partials/favicons.html" %}
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var nav = navigator;
+        var conn = nav.connection || {};
+        if (
+          (nav.hardwareConcurrency || 99) <= 4 ||
+          (nav.deviceMemory || 99) <= 4 ||
+          conn.saveData ||
+          conn.effectiveType === "2g" ||
+          conn.effectiveType === "slow-2g"
+        ) {
+          root.classList.add("is-perf-lite");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="dns-prefetch" href="https://www.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -32,8 +51,7 @@
   <link rel="stylesheet" href="{% static 'css/mascot.css' %}">
   <link rel="stylesheet" href="{% static 'css/extras.css' %}">
   <link rel="stylesheet" href="{% static 'css/brand-icons.css' %}">
-  <link rel="stylesheet" href="{% static 'css/wave-bg.css' %}">
-  <link rel="stylesheet" href="{% static 'css/brand-footer.css' %}">
+  {% include "partials/deferred_stylesheet.html" with path="css/brand-footer.css" %}
   <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
   {% block structured_data %}{% endblock %}
 </head>
@@ -50,7 +68,6 @@
 
   <script src="{% static 'js/main.js' %}" defer></script>
   <script src="{% static 'js/animations.js' %}" defer></script>
-  <script src="{% static 'js/wave-bg.js' %}" defer></script>
   {% block page_js %}{% endblock %}
 </body>
 </html>

@@ -2,7 +2,7 @@
 <header class="header" role="banner">
   <div class="container header__inner">
     <a href="{% url 'core:home' %}" class="header__logo" aria-label="{{ site.site_name }} — головна">
-      {% include "partials/site_image.html" with key="logo" alt="{{ site.site_name }}" width="455" height="278" %}
+      {% include "partials/site_image.html" with key="logo" alt="{{ site.site_name }}" width="455" height="278" fetchpriority="high" decoding="async" %}
     </a>
 
     <nav class="header__nav" aria-label="Головна навігація">

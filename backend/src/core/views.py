@@ -8,6 +8,8 @@ from src.content.models import (
     Service,
 )
 
+from .cache_utils import cache_get_or_set
+
 
 class HomeView(TemplateView):
     template_name = 'pages/home.html'
@@ -17,11 +19,11 @@ class HomeView(TemplateView):
         context.update(
             {
                 'page_title': 'ЗубRoom',
-                'hero': HeroSection.load(),
-                'about': AboutSection.load(),
+                'hero': cache_get_or_set('hero', HeroSection.load),
+                'about': cache_get_or_set('about', AboutSection.load),
                 'about_pillars': AboutPillar.objects.filter(is_active=True),
                 'services': Service.objects.filter(is_active=True),
-                'braces_teaser': BracesTeaser.load(),
+                'braces_teaser': cache_get_or_set('braces_teaser', BracesTeaser.load),
             }
         )
         return context

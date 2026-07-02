@@ -34,6 +34,13 @@ class HeroSection(models.Model):
 
 
 class AboutSection(models.Model):
+    ABOUT_IMAGE_WIDTH = 800
+    ABOUT_IMAGE_HEIGHT = 1000
+    ABOUT_IMAGE_MIN_WIDTH = 600
+    ABOUT_IMAGE_MIN_HEIGHT = 750
+    ABOUT_IMAGE_ASPECT = 3 / 4
+    ABOUT_IMAGE_ASPECT_TOLERANCE = 0.12
+
     label = models.CharField('Мітка', max_length=60, default='Про нас')
     title = models.CharField('Заголовок', max_length=120, default='ЗубRoom')
     paragraph_1 = models.TextField(
@@ -51,7 +58,12 @@ class AboutSection(models.Model):
             'безболісне лікування та створювати протези найвищої якості.'
         ),
     )
-    image = models.ImageField('Фото', upload_to='about/', blank=True)
+    image = models.ImageField(
+        'Фото брекетів',
+        upload_to='about/',
+        blank=True,
+        help_text='JPG або PNG, рекомендовано 800 × 1000 px (3∶4).',
+    )
     image_static = models.CharField(
         'Статичне фото (шлях)',
         max_length=255,

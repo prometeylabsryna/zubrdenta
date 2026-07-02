@@ -1,11 +1,11 @@
 /* Фон з референсу: greige + персик + помаранчевий, органічні blob-и */
 .wave-bg {
   --wave-bg-base: #e6e4e0;
-  --wave-peach: #fce6d6;
-  --wave-terra: #e87a30;
-  --wave-orange-1: #ef7d2e;
-  --wave-orange-3: #f5a060;
-  --wave-accent: #e87a30;
+  --wave-peach: #ffc090;
+  --wave-terra: #ef6518;
+  --wave-orange-1: #e85a10;
+  --wave-orange-3: #ff8830;
+  --wave-accent: #ef6518;
 
   position: absolute;
   inset: 0;
@@ -620,4 +620,18 @@
   .is-wave-paused .wave-bg__svg {
     animation-play-state: paused;
   }
+}
+
+html.is-perf-lite .is-wave-ready.wave-bg--hero .wave-bg__inner,
+html.is-perf-lite .is-wave-ready.wave-bg--hero .wave-bg__svg,
+html.is-perf-lite .is-wave-ready.wave-bg--hero .wave-bg__blob,
+html.is-perf-lite .is-wave-ready.wave-bg--hero .wave-bg__stroke--scribble path,
+html.is-perf-lite .is-wave-ready.wave-bg--hero .wave-bg__sphere--left {
+  animation: none;
+}
+
+html.is-perf-lite .wave-bg__inner {
+  will-change: auto;
+  transition: none;
+  transform: none;
 }

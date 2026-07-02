@@ -19,9 +19,11 @@
   --color-border: rgba(117, 119, 119, 0.14);
 
   --wave-bg-base: #e6e4e0;
-  --wave-peach: #fce6d6;
-  --wave-terra: #e87a30;
-  --wave-accent: #e87a30;
+  --wave-peach: #ffc090;
+  --wave-terra: #ef6518;
+  --wave-orange-1: #e85a10;
+  --wave-orange-3: #ff8830;
+  --wave-accent: #ef6518;
 
   --hero-bg-base: var(--wave-bg-base);
   --hero-blob-peach: var(--wave-peach);

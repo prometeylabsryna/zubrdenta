@@ -5,6 +5,10 @@
     return;
   }
 
+  if (document.documentElement.classList.contains("is-perf-lite")) {
+    return;
+  }
+
   var root = document.documentElement;
   var groups = [
     { selector: ".section-head", variant: "up" },

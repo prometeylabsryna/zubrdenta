@@ -1,2 +1,4 @@
-<link rel="stylesheet" href="{{ href }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ href }}"></noscript>
+{% load static %}
+<link rel="preload" href="{% static path %}" as="style">
+<link rel="stylesheet" href="{% static path %}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{% static path %}"></noscript>

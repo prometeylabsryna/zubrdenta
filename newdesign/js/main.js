@@ -7,13 +7,21 @@
   var burger = document.querySelector(".header__burger");
   var mobileMenu = document.querySelector(".mobile-menu");
   var mobileLinks = document.querySelectorAll(".mobile-menu__link, .mobile-menu__cta, .header__link, .mobile-menu a[href^='tel:']");
+  var scrollScheduled = false;
 
   function onScroll() {
-    if (window.scrollY > 20) {
-      header.classList.add("is-scrolled");
-    } else {
-      header.classList.remove("is-scrolled");
+    if (scrollScheduled) {
+      return;
     }
+    scrollScheduled = true;
+    window.requestAnimationFrame(function () {
+      scrollScheduled = false;
+      if (window.scrollY > 20) {
+        header.classList.add("is-scrolled");
+      } else {
+        header.classList.remove("is-scrolled");
+      }
+    });
   }
 
   function closeMenu() {

@@ -6,8 +6,14 @@ from unfold.admin import ModelAdmin, TabularInline
 
 from src.core.admin_utils import SingletonModelAdmin
 
-from .admin_utils import admin_image_preview, admin_site_image_preview
-from .forms import ContactsSectionAdminForm
+from .admin_utils import (
+    admin_about_image_requirements_html,
+    admin_image_dimensions,
+    admin_image_preview,
+    admin_site_image_preview,
+    admin_static_image_preview,
+)
+from .forms import AboutSectionAdminForm, ContactsSectionAdminForm
 from .models import (
     AboutPillar,
     AboutSection,
@@ -54,7 +60,8 @@ class HeroSectionAdmin(SingletonModelAdmin):
 
 @admin.register(AboutSection)
 class AboutSectionAdmin(SingletonModelAdmin):
-    readonly_fields = ('image_preview',)
+    form = AboutSectionAdminForm
+    readonly_fields = ('image_requirements', 'image_preview', 'image_static')
     fieldsets = (
         (
             'Тексти',
@@ -69,27 +76,73 @@ class AboutSectionAdmin(SingletonModelAdmin):
             },
         ),
         (
-            'Фото',
+            'Фото брекетів',
             {
                 'fields': (
+                    'image_requirements',
                     'image_preview',
                     'image',
                     'image_static',
                 ),
-                'description': 'Завантажте нове фото або залиште поле порожнім — використається статичний файл.',
+                'description': (
+                    'Фото праворуч у блоці «Про нас» на головній. '
+                    'Завантажте нове — воно одразу зʼявиться на сайті.'
+                ),
             },
         ),
     )
 
-    @admin.display(description='Поточне фото')
+    @admin.display(description='Вимоги до розміру')
+    def image_requirements(self, obj):
+        return admin_about_image_requirements_html(
+            AboutSection.ABOUT_IMAGE_WIDTH,
+            AboutSection.ABOUT_IMAGE_HEIGHT,
+            min_width=AboutSection.ABOUT_IMAGE_MIN_WIDTH,
+            min_height=AboutSection.ABOUT_IMAGE_MIN_HEIGHT,
+        )
+
+    @admin.display(description='Поточне фото на сайті')
     def image_preview(self, obj):
         if obj.image:
-            return admin_image_preview(obj.image, max_height=160)
-        return format_html(
-            '<p style="margin:0 0 8px;color:#64748b;">Статичне фото: <code>{}</code></p>'
-            '<p style="margin:0;color:#64748b;">Завантажте фото вище або змініть статичний шлях.</p>',
+            dimensions = admin_image_dimensions(obj.image)
+            preview = admin_image_preview(obj.image, max_height=200)
+            if dimensions:
+                width, height = dimensions
+                caption = format_html(
+                    '<p style="margin:8px 0 0;color:#64748b;">'
+                    'Завантажене фото: <strong>{} × {} px</strong> — саме воно показується на сайті.'
+                    '</p>',
+                    width,
+                    height,
+                )
+            else:
+                caption = format_html(
+                    '<p style="margin:8px 0 0;color:#16a34a;">Завантажене фото — саме воно показується на сайті.</p>'
+                )
+            return format_html('{}{}', preview, caption)
+
+        preview = admin_static_image_preview(obj.image_static, max_height=200)
+        caption = format_html(
+            '<p style="margin:8px 0 0;color:#64748b;">'
+            'Статичне фото (800 × 1000 px): <code>{}</code>. '
+            'Завантажте нове фото нижче, щоб замінити його.'
+            '</p>',
             obj.image_static,
         )
+        return format_html('{}{}', preview, caption)
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        if obj and 'image' in form.base_fields:
+            form.base_fields['image'].help_text = (
+                f'Рекомендовано {AboutSection.ABOUT_IMAGE_WIDTH} × {AboutSection.ABOUT_IMAGE_HEIGHT} px '
+                f'(3∶4). Мінімум {AboutSection.ABOUT_IMAGE_MIN_WIDTH} × {AboutSection.ABOUT_IMAGE_MIN_HEIGHT} px.'
+            )
+        if obj and 'image_static' in form.base_fields:
+            form.base_fields['image_static'].help_text = (
+                'Резервний файл, якщо завантаження не додано. Змінювати не потрібно.'
+            )
+        return form
 
 
 @admin.register(AboutPillar)

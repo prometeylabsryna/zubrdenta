@@ -277,3 +277,36 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.is-perf-lite .header,
+  html.is-perf-lite .hero__badge,
+  html.is-perf-lite .hero__title,
+  html.is-perf-lite .hero__text,
+  html.is-perf-lite .hero__actions,
+  html.is-perf-lite .page-hero__inner > .section-label,
+  html.is-perf-lite .page-hero__inner > .section-title,
+  html.is-perf-lite .page-hero__inner > .page-hero__text,
+  html.is-perf-lite .floating-call,
+  html.is-perf-lite .floating-call::before,
+  html.is-perf-lite .floating-call::after,
+  html.is-perf-lite .floating-call svg {
+    animation: none;
+    will-change: auto;
+  }
+
+  html.is-perf-lite .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  html.is-perf-lite .service-card:hover .service-card__ring {
+    animation: none;
+  }
+
+  html.is-perf-lite .service-card__ring {
+    will-change: auto;
+  }
+}

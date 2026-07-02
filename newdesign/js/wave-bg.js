@@ -7,10 +7,12 @@
   }
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var perfLite = document.documentElement.classList.contains("is-perf-lite");
+  var coarsePointer = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   var hero = document.querySelector(".hero");
   var heroInner = hero ? hero.querySelector(".wave-bg--hero .wave-bg__inner") : null;
   var isMobile = window.matchMedia("(max-width: 767px)").matches;
-  var parallaxEnabled = !reducedMotion && heroInner;
+  var parallaxEnabled = !reducedMotion && !perfLite && !coarsePointer && heroInner;
   var parallaxFactor = isMobile ? 0.42 : 1;
   var targetX = 0;
   var targetY = 0;
@@ -100,7 +102,7 @@
 
   function onResize() {
     isMobile = window.matchMedia("(max-width: 767px)").matches;
-    parallaxEnabled = !reducedMotion && heroInner;
+    parallaxEnabled = !reducedMotion && !perfLite && !coarsePointer && heroInner;
     parallaxFactor = isMobile ? 0.42 : 1;
     updateSvgAnchor();
 
@@ -116,7 +118,6 @@
   if (parallaxEnabled && hero) {
     hero.addEventListener("pointermove", onPointerMove, { passive: true });
     hero.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    hero.addEventListener("touchmove", onPointerMove, { passive: true });
   }
 
   document.addEventListener("visibilitychange", onVisibilityChange);

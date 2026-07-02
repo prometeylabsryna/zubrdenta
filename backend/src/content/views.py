@@ -1,5 +1,7 @@
 from django.views.generic import TemplateView
 
+from src.core.cache_utils import cache_get_or_set
+
 from .models import BracketGroup, BreketiPage
 
 
@@ -8,7 +10,7 @@ class BreketiView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        page = BreketiPage.load()
+        page = cache_get_or_set('breketi_page', BreketiPage.load)
         context.update(
             {
                 'page_title': 'Брекет-система — ЗубRoom',

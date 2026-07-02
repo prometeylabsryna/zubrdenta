@@ -201,3 +201,8 @@
     animation: none;
   }
 }
+
+html.is-perf-lite .mascot-wrap--float {
+  animation: none;
+  will-change: auto;
+}

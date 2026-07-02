@@ -4,9 +4,13 @@
   padding: 0;
   width: 100%;
   max-width: none;
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--wave-bg-base, #e6e4e0);
   box-shadow: 0 -12px 40px rgba(58, 58, 58, 0.04);
+  --footer-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --footer-bar-pad-top: clamp(20px, 2.5vw, 28px);
+  --footer-bar-pad-bottom: calc(clamp(20px, 2.5vw, 28px) + var(--footer-safe-bottom));
+  --footer-bar-gap: 16px;
 }
 
 .footer__decor {
@@ -73,9 +77,9 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: var(--footer-bar-gap) 24px;
   min-height: clamp(120px, 15vw, 160px);
-  padding: clamp(20px, 2.5vw, 28px) 0 clamp(24px, 3vw, 32px);
+  padding: var(--footer-bar-pad-top) 0 var(--footer-bar-pad-bottom);
 }
 
 .footer__body {
@@ -404,7 +408,10 @@
 
 @media (max-width: 768px) {
   .footer.footer--brand {
-    overflow: hidden;
+    --footer-bar-pad-top: 16px;
+    --footer-bar-pad-bottom: calc(20px + var(--footer-safe-bottom));
+    --footer-bar-gap: 14px;
+    background: var(--wave-bg-base, #e6e4e0);
   }
 
   .footer__decor::after {
@@ -418,12 +425,8 @@
       );
   }
 
-  .footer--brand {
-    background: var(--wave-bg-base, #e6e4e0);
-  }
-
   .footer__body {
-    padding: clamp(24px, 5vw, 32px) 0 calc(var(--fab-size) + var(--fab-offset-y) + 16px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(24px, 5vw, 32px) 0 0;
   }
 
   .footer__grid {
@@ -435,14 +438,9 @@
     font-size: 0.6875rem;
   }
 
-  .footer__bottom {
-    min-height: clamp(120px, 15vw, 160px);
-  }
-
+  .footer__bottom,
   .footer__bottom-inner {
-    min-height: clamp(120px, 15vw, 160px);
-    padding: 16px 0 clamp(18px, 3vw, 24px);
-    gap: 14px;
+    min-height: auto;
   }
 }
 
@@ -547,9 +545,6 @@
   .footer__bottom-inner {
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    min-height: clamp(120px, 15vw, 160px);
-    padding: 16px 0 clamp(18px, 3vw, 24px);
     text-align: center;
   }
 
@@ -591,16 +586,18 @@
 }
 
 @media (max-width: 480px) {
-  .footer__body {
-    padding-bottom: calc(var(--fab-size) + var(--fab-offset-y) + 20px + env(safe-area-inset-bottom, 0px));
-  }
-
   .footer__logo img {
     height: 50px;
   }
 }
 
 @supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    .footer.footer--brand {
+      --footer-safe-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+    }
+  }
+
   @media (max-width: 640px) {
     .footer__contact-link {
       min-height: 40px;
