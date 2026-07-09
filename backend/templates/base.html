@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if site.gtm_container_id %}{% include "partials/gtm_head.html" %}{% endif %}
   <meta name="color-scheme" content="light only">
   <title>{% block title %}{{ page_title|default:site.site_name }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ site.meta_description }}{% endblock %}">
@@ -35,6 +36,7 @@
     })();
   </script>
   <link rel="dns-prefetch" href="https://www.google.com">
+  {% if site.gtm_container_id %}<link rel="dns-prefetch" href="https://www.googletagmanager.com">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -55,6 +57,7 @@
   {% block structured_data %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
+  {% if site.gtm_container_id %}{% include "partials/gtm_body.html" %}{% endif %}
   {% include "partials/header.html" %}
   {% include "partials/mobile_menu.html" %}
 

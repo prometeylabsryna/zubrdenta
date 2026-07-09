@@ -1,4 +1,9 @@
+import re
+
+from django.core.exceptions import ValidationError
 from django.db import models
+
+GTM_CONTAINER_ID_RE = re.compile(r'^GTM-[A-Z0-9]+$', re.IGNORECASE)
 
 DEFAULT_MAPS_URL = (
     'https://www.google.com/maps/place/'
@@ -78,6 +83,13 @@ class SiteSettings(models.Model):
         max_length=120,
         default='ЗубRoom',
     )
+    gtm_container_id = models.CharField(
+        'Google Tag Manager ID',
+        max_length=20,
+        blank=True,
+        default='GTM-KNWDCBTK',
+        help_text='Наприклад GTM-KNWDCBTK. Залиште порожнім, щоб вимкнути GTM.',
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -86,6 +98,19 @@ class SiteSettings(models.Model):
 
     def __str__(self) -> str:
         return self.site_name
+
+    def clean(self) -> None:
+        super().clean()
+        gtm_id = (self.gtm_container_id or '').strip()
+        if gtm_id and not GTM_CONTAINER_ID_RE.match(gtm_id):
+            raise ValidationError(
+                {
+                    'gtm_container_id': (
+                        'Невірний формат GTM Container ID (очікується GTM-XXXXXXX).'
+                    ),
+                },
+            )
+        self.gtm_container_id = gtm_id.upper() if gtm_id else ''
 
     def save(self, *args, **kwargs):
         self.pk = 1

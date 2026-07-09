@@ -59,4 +59,13 @@ class SiteSettingsAdmin(SingletonModelAdmin):
                 ),
             },
         ),
+        (
+            'Аналітика',
+            {
+                'fields': ('gtm_container_id',),
+                'description': (
+                    'Google Tag Manager. Залиште поле порожнім, щоб не завантажувати теги на сайті.'
+                ),
+            },
+        ),
     )
